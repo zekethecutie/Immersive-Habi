@@ -1,0 +1,260 @@
+@import 'tailwindcss';
+
+/*
+  habi — design tokens (v3, the instrument room)
+
+  One continuous near-black room. Off-white type carries every hierarchy;
+  hairlines and physical objects do the rest. Three families, no more:
+  General Sans (display + body), IBM Plex Mono (metadata), Instrument Serif
+  (the single editorial accent, italics only).
+*/
+
+@theme {
+  /* — surfaces — */
+  --color-bg: #0a0a0c;
+  --color-bg-soft: #101014;
+  --color-surface: #141419;
+
+  /* — ink — */
+  --color-ink: #f0f1fa;
+  --color-ink-soft: #a9a9b4;
+  --color-ink-faint: #6d6d78;
+  --color-line: rgba(240, 241, 250, 0.09);
+
+  /* — aliases —
+     The studio is black and white. Older accent names stay as aliases so
+     every component keeps compiling; they resolve into the same monochrome
+     ramp. Weight, scale and space carry the emphasis colour used to. */
+  --color-iris: #f0f1fa;
+  --color-iris-soft: #a9a9b4;
+  --color-coral: #f0f1fa;
+  --color-coral-soft: #a9a9b4;
+  --color-mint: #a9a9b4;
+  --color-lilac: #a9a9b4;
+  --color-thread: #96969e;
+
+  /* — type —
+     General Sans stands in for Aeonik (lusion.co's face, commercially
+     licensed); IBM Plex Mono is the same mono lusion.co uses; Instrument
+     Serif appears only as an italic editorial accent. */
+  --font-display: 'General Sans', 'Satoshi', system-ui, sans-serif;
+  --font-body: 'General Sans', 'Satoshi', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* — fluid scale — */
+  --text-hero: clamp(2.75rem, 6.6vw, 6.5rem);
+  --text-display: clamp(2.5rem, 6.5vw, 6rem);
+  --text-section: clamp(2rem, 4.6vw, 4rem);
+  --text-lede: clamp(1.125rem, 1.9vw, 1.6rem);
+  --text-body: clamp(0.975rem, 1.05vw, 1.0625rem);
+  --text-label: clamp(0.7rem, 0.78vw, 0.78rem);
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    background-color: var(--color-bg);
+    scrollbar-width: none;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    margin: 0;
+    /* No background here on purpose: an opaque body box paints OVER
+       negative-z-index layers (like the fixed WebGL world). The html element
+       provides the viewport backdrop instead. */
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Display voice: lowercase, set tight and medium so a large size still reads
+     calm rather than shouty. */
+  .u-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.038em;
+    text-transform: none;
+  }
+
+  /* The wordmark is the logo: one weight, one colour, no icon competing. */
+  .u-logo {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    text-transform: lowercase;
+  }
+
+  /* Metadata voice — mono, like every label on lusion.co. Uppercase and wide
+     so it stays quiet against the tight display type. */
+  .u-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .u-mono {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* The one editorial accent: Instrument Serif italics, for pull quotes and
+     the occasional handwritten-feeling aside. Never for UI. */
+  .u-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* Frosted pill — the iOS-adjacent surface for nav and chips. */
+  .u-glass {
+    background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    border: 1px solid var(--color-line);
+  }
+
+  /* Soft, expensive-looking shadow. On a near-black room shadows are felt
+     rather than seen — keep them close and neutral. */
+  .u-shadow-soft {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.4),
+      0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Ink mode — the deeper descent bands (stairwell, dive, wardrobe). Scoped
+     token overrides so every text-ink / border-line / u-glass inside flips
+     with one attribute. */
+  [data-theme='ink'] {
+    --color-bg: #08080a;
+    --color-surface: #101014;
+    --color-ink: #f0f1fa;
+    --color-ink-soft: rgba(240, 241, 250, 0.66);
+    --color-ink-faint: rgba(240, 241, 250, 0.4);
+    --color-line: rgba(240, 241, 250, 0.12);
+    color-scheme: dark;
+  }
+
+  .u-shadow-lift {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.45),
+      0 28px 60px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Hairline */
+  .u-rule {
+    height: 1px;
+    background-color: var(--color-line);
+    width: 100%;
+  }
+
+  /* Line-mask reveal */
+  .u-mask-line {
+    display: block;
+    overflow: hidden;
+  }
+
+  .u-mask-line > span {
+    display: block;
+    will-change: transform, filter, opacity;
+  }
+
+  /* Very fine grain — adds tactility without the vintage paper feel. */
+  .u-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.2;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  /* Soft colour glow used behind focal elements. */
+  .u-glow {
+    filter: blur(70px);
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+}
+
+@keyframes habi-fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

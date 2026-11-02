@@ -1,0 +1,61 @@
+# DRAFT — intended for <project_root>\.qoder\repowiki\wiki_plan.yaml
+# The direct write into .qoder\ was blocked by the permission classifier on 2026-10-29.
+# To activate: copy this file to .qoder\repowiki\wiki_plan.yaml (approve the write),
+# then regenerate in the Knowledge Center (Repo Wiki / knowledge cards).
+version: 1
+
+repowiki:
+  template: architecture
+  notes:
+    - text: "Habi is a single-page immersive WebGL studio portfolio (Vite + React 19 + three.js/R3F + GSAP/Lenis + Tailwind v4 CSS-first tokens). Treat studio\\docs\\00-HANDOFF.md as the project entry point."
+      author: qoder-agent
+    - text: "Design direction is the frozen 'instrument room' revision in studio\\docs\\06-STYLE-REVISION.md (near-black #0a0a0c, off-white #f0f1fa, physical badge/lanyard grammar, lowercase display type, IBM Plex Mono micro-labels). Code under studio\\src was frozen 2026-10-29 pending founder approval; document intent, not assumed current styling."
+      author: qoder-agent
+    - text: "Hard content rules: no fabricated client work (all showcase items are self-initiated studies), no price numbers anywhere (copy is 'scoped and quoted after a consultation.'), and Sketchfab CC-BY strings in studio\\src\\lib\\credits.ts are verbatim license text that must never be paraphrased."
+      author: qoder-agent
+    - text: "Five <Canvas> mounts exist by design (Loader.tsx intro grid, Scene.tsx global world, Space.tsx dive, Wardrobe.tsx room, Work.tsx staircase), each stage-gated except Scene; never describe or add a sixth ungated canvas. Headless probes in studio\\scripts are the verification path."
+      author: qoder-agent
+    - text: "Performance systems are load-bearing: lib\\quality.ts tiers (lite/balanced/cinematic), lib\\preload.ts truthful byte-counted preparation with a >=10 build gate, and GLB re-exports must keep original Sketchfab textures (draco geometry only)."
+      author: qoder-agent
+    - text: "Techniques are openly inspired by lusion.co and ubernatural.io (see studio\\docs\\05-RESEARCH.md); their files, assets and copy are never used. Credit them in-product."
+      author: qoder-agent
+
+  documents:
+    - title: "Project overview & handoff"
+      goal: "What Habi is, the founder's one-wedge strategy, hard rules, and how another agent continues the work from studio\\docs."
+      hints: "studio\\docs\\00-HANDOFF.md, studio\\README.md, studio\\src\\App.tsx"
+    - title: "Design system & style revision"
+      goal: "Tokens in src\\index.css @theme, the monochrome ramp, the frozen 'instrument room' revision spec, taste-image manifest and design laws."
+      hints: "studio\\src\\index.css, studio\\docs\\06-STYLE-REVISION.md, studio\\docs\\01-VISION-AND-TASTE.md, studio\\docs\\taste"
+      template: architecture
+    - title: "Intro & loader system"
+      goal: "Loader.tsx phases and timings, pixel-built wordmark, knot morph, truthful preload counter and gate, starve-proof rules, ASMR scheduling."
+      hints: "studio\\src\\components\\Loader.tsx, studio\\src\\lib\\preload.ts, studio\\src\\lib\\sfx.ts, studio\\src\\lib\\mark.ts"
+    - title: "The dive (Space.tsx)"
+      goal: "Scroll-driven black-hole fall: stage map, CatmullRom flight path, lens/warp shaders, bloom chain, rabbit rig, staged environment mounts and the v3 polish queue."
+      hints: "studio\\src\\components\\Space.tsx"
+      template: architecture
+    - title: "Global WebGL world & scroll choreography"
+      goal: "Scene.tsx single continuous world, per-section camera keyframes, scrollStore/warp/curtain, ThreadRail/ThreadCurtain transitions, Lenis wiring."
+      hints: "studio\\src\\components\\Scene.tsx, studio\\src\\lib\\scrollStore.ts, studio\\src\\lib\\warp.ts, studio\\src\\lib\\curtain.ts, studio\\src\\lib\\useLenis.ts"
+    - title: "Sections & content honesty"
+      goal: "DOM sections (Hero, Work, Labs, Services, Wardrobe, Process, Collective, Contact, Footer), the canonical index order, honest self-initiated copy and the no-price rule."
+      hints: "studio\\src\\components, studio\\docs\\04-SECTION-STATUS.md"
+    - title: "Assets, credits & GLB pipeline"
+      goal: "studio\\raw originals with license.txt, public\\models optimized glb, draco decoder, the texture-faithful re-export rule, and verbatim CC-BY credits."
+      hints: "studio\\raw, studio\\public\\models, studio\\src\\lib\\credits.ts, studio\\docs\\03-WORKFLOWS.md"
+    - title: "Quality tiers, probes & workflows"
+      goal: "Adaptive graphics tiers, headless probe suite and its SwiftShader caveats, dev server on port 5199, typecheck/lint, deploy-on-free-tier constraint."
+      hints: "studio\\src\\lib\\quality.ts, studio\\scripts, studio\\docs\\03-WORKFLOWS.md"
+    - title: "Research & inspiration ledger"
+      goal: "Sourced behind-the-scenes findings on lusion.co and ubernatural.io including their stated AI policy, and the transferable lessons Habi applies."
+      hints: "studio\\docs\\05-RESEARCH.md"
+
+knowledgecard:
+  notes:
+    - text: "Module boundaries: studio\\src\\components = DOM sections + chrome + the five canvases; studio\\src\\lib = cross-cutting systems (mark, preload, sfx, quality, credits, scroll, warp, curtain); studio\\scripts = headless verification probes; studio\\raw = original Sketchfab downloads; studio\\public\\models = optimized glb; studio\\docs = the continuation documentation set."
+      author: qoder-agent
+    - text: "Space.tsx (the dive) and Scene.tsx (global world) are separate WebGL systems with separate cameras; do not merge them when summarising architecture."
+      author: qoder-agent
+    - text: "Loader.tsx contains no rAF-driven animation by design (CSS transitions only) to survive headless SwiftShader; preserve that invariant in any description."
+      author: qoder-agent
