@@ -582,7 +582,7 @@ export default function Loader({ onDone }: Props) {
       <div className="pointer-events-none absolute right-6 bottom-7 flex max-w-[48vw] flex-col items-end sm:right-9 sm:bottom-10">
         <span
           key={stage}
-          className="u-mono animate-[habi-fade_520ms_ease_both] text-right text-[0.78rem] text-white/45"
+          className="u-mono animate-[habi-fade_520ms_ease_both] text-right text-[0.78rem] text-white/60"
         >
           {stage}
         </span>

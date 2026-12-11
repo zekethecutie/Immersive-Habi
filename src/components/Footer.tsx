@@ -15,7 +15,7 @@ function Notice({ text }: { text: string }) {
   const parts = text.split(URL)
   const links = text.match(URL) ?? []
   return (
-    <p className="text-[0.72rem] leading-relaxed text-ink-faint [overflow-wrap:anywhere]">
+    <p className="text-[0.72rem] leading-relaxed text-ink-soft [overflow-wrap:anywhere]">
       {parts.map((part, i) => (
         <span key={i}>
           {part}
@@ -56,7 +56,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[76rem] flex-col gap-10 border-t border-line px-5 py-10 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col gap-3">
           <Logo />
-          <span className="text-[0.8rem] text-ink-faint">
+          <span className="text-[0.8rem] text-ink-soft">
             © {year}, woven in the philippines
           </span>
           {CONTACT_READY && (
@@ -78,8 +78,8 @@ export default function Footer() {
 
             <div className="mt-5 flex flex-col gap-5">
               <div className="flex flex-col gap-2">
-                <span className="text-[0.72rem] text-ink-faint">type and inspiration</span>
-                <p className="text-[0.72rem] leading-relaxed text-ink-faint">
+                <span className="text-[0.72rem] text-ink-soft">type and inspiration</span>
+                <p className="text-[0.72rem] leading-relaxed text-ink-soft">
                   The continuous WebGL world, the scroll dive and the mono-set
                   metadata are ideas taken openly from{' '}
                   <a
@@ -113,7 +113,7 @@ export default function Footer() {
               </div>
 
               <div className="flex flex-col gap-3">
-                <span className="text-[0.72rem] text-ink-faint">3d models</span>
+                <span className="text-[0.72rem] text-ink-soft">3d models</span>
                 {CREDITS.map((c) => (
                   <div key={c.id} className="flex flex-col gap-1">
                     <span className="text-[0.72rem] text-ink-soft">{c.used}</span>
@@ -124,8 +124,8 @@ export default function Footer() {
 
               {CREDITS_PENDING.length > 0 && (
                 <div className="flex flex-col gap-2">
-                  <span className="text-[0.72rem] text-ink-faint">still owed a credit</span>
-                  <p className="text-[0.72rem] leading-relaxed text-ink-faint">
+                  <span className="text-[0.72rem] text-ink-soft">still owed a credit</span>
+                  <p className="text-[0.72rem] leading-relaxed text-ink-soft">
                     These are staged in the experience without their export
                     paperwork. Their source pages are being confirmed and the
                     notices go here as soon as they are.
@@ -152,7 +152,7 @@ export default function Footer() {
       {/* The plain-spoken version, in the page itself rather than buried in a
           file nobody opens. */}
       <div className="border-t border-line px-5 py-5 sm:px-8">
-        <p className="mx-auto max-w-[76rem] text-[0.76rem] leading-relaxed text-ink-faint">
+        <p className="mx-auto max-w-[76rem] text-[0.76rem] leading-relaxed text-ink-soft">
           An independent studio site, not affiliated with or endorsed by Lusion.
           Every shape, shader and word on this page is written from scratch.
         </p>

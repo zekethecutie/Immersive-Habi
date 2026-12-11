@@ -529,9 +529,9 @@ const WATER_FRAG = /* glsl */ `
     vec3 L = normalize(vec3(0.35, 0.7, 0.5));
     vec3 H = normalize(L + V);
     float spec = pow(clamp(dot(N, H), 0.0, 1.0), 90.0);
-    vec3 base = mix(uDeep, uShallow, fres);
+    vec3 base = mix(uDeep, uShallow, fres * 0.55);
     base = mix(base, uAccent, clamp(vH * 3.0 + 0.18, 0.0, 0.35));
-    vec3 col = base + spec * 0.9;
+    vec3 col = base + spec * 0.45;
     gl_FragColor = vec4(col, 0.92);
   }
 `

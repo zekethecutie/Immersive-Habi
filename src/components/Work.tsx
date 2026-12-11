@@ -913,7 +913,7 @@ export default function Work() {
                       <span className="text-[0.78rem] font-medium" style={{ color: p.accent }}>
                         {p.client}
                       </span>
-                      <span className="text-[0.74rem] text-white/40">{p.year}</span>
+                      <span className="text-[0.74rem] text-white/55">{p.year}</span>
                     </div>
 
                     <div className="relative mt-auto px-5 pb-5">
@@ -1046,7 +1046,7 @@ function CasePanel({ p, onClose, onNext }: { p: Project; onClose: () => void; on
             <span className="text-[0.78rem] font-medium" style={{ color: p.accent }}>
               {p.kind}
             </span>
-            <span className="ml-auto text-[0.74rem] text-white/40">{p.year}</span>
+            <span className="ml-auto text-[0.74rem] text-white/55">{p.year}</span>
             <button
               ref={close}
               type="button"
@@ -1073,7 +1073,7 @@ function CasePanel({ p, onClose, onNext }: { p: Project; onClose: () => void; on
               <dl className="flex flex-row flex-wrap gap-x-8 gap-y-4 sm:w-[13rem] sm:flex-col sm:gap-3">
                 {p.stats.map((s) => (
                   <div key={s.k}>
-                    <dt className="text-[0.78rem] font-medium text-white/40">{s.k}</dt>
+                    <dt className="text-[0.78rem] font-medium text-white/55">{s.k}</dt>
                     <dd className="mt-1 text-[0.9rem] text-white/75">{s.v}</dd>
                   </div>
                 ))}
