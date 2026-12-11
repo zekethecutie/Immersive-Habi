@@ -18,25 +18,25 @@ Founder context (drives every decision): 16 years old, Philippines, zero revenue
 1. **Never use Lusion's actual files** (models, videos, copy, marks). Ideas, techniques and layouts may be taken closely and must be credited openly in-product: "MENTION INSPIRED BY LUSION.CO" (footer credits). Same for ubernatural.io.
 2. **No fabricated client work.** Every showcase item is an honest self-initiated piece or study. Copy must never imply paid clients that don't exist.
 3. **No price numbers anywhere.** The price is negotiable and reviewed after consultation. Correct copy: "scoped and quoted after a consultation." (already in `Services.tsx`).
-4. **Credit every Sketchfab model verbatim.** CC-BY strings live in `studio/src/lib/credits.ts` and must be surfaced in the UI (task #46, still open).
+4. **Credit every Sketchfab model verbatim.** CC-BY strings live in `studio/src/lib/credits.ts` and are surfaced in the footer's credits disclosure. The file lists only models the site actually loads; downloaded-but-unused ones sit in `UNUSED` there with their source links. Three models are still owed paperwork (`CREDITS_PENDING`): ask the founder for their Sketchfab source pages.
 5. **The founder is a minor.** Payment accounts are guardian-owned; deployment must stay on free tiers (Netlify / Vercel / Cloudflare Pages). Never wire paid infra.
 6. **Lowercase, gentle voice.** Display type is lowercase; no uppercase editorial shouting except tiny letterspaced mono labels. No vintage beige, no purple-blue gradients, no orange in the intro.
 7. **Never abandon Habi.** This project is the flagship; revisions restyle it, they don't replace it.
 8. **Models keep their original Sketchfab textures.** The earlier downscale-to-webp pass is what made them look bad; re-export must touch geometry (draco) only — see `03-WORKFLOWS.md` §4 and task #59.
 
-## 3. State snapshot (2026-10-29)
+## 3. State snapshot (2026-12-11)
 
-- **Working:** intro v3 (pixel-built "habi" → crisp resolve → 3s hold → knot draw-on morph → lift), truthful whole-site preload behind a byte-counted odometer with a ≥10 build gate, procedural ASMR (`lib/sfx.ts`), lanyard-knot mark system (`lib/mark.ts` → logo, favicon, intro morph target), monochrome token pass (`index.css @theme`), dive v2 (lensed black hole + rabbit + staged fall), wardrobe room, staircase, thread rail/curtain transitions, custom cursor.
-- **Typecheck:** clean as of the freeze (`npx tsc -b` in `studio/`).
-- **Frozen:** all of `studio/src/**`. The style revision is planned, not started (`06-STYLE-REVISION.md`).
-- **Known-bad / to rework:** staircase carousel (#52), labs (#44/#53), collective + footer (#45/#55), mobile (#42), text-animation polish (#41), dive v3 polish (#58), GLB texture fidelity (#59).
+- **Working:** everything in the 2026-10-29 snapshot, plus R0 (monochrome token flip, three-family type system, neutral ambient) and R1 (copy humanized end to end, fake contact and fake prices removed, contact details driven by `src/lib/contact.ts`, footer renders the model licences).
+- **Typecheck:** clean (`npx tsc -b` in `studio/`). Production build clean (`npx vite build`).
+- **Unfrozen:** the style revision is in flight. R0 and R1 are committed; R2–R5 section restyles remain, per `06-STYLE-REVISION.md` §6.
+- **Known-bad / to rework:** staircase carousel (#52), labs (#44/#53), collective + footer 3D ground (#45/#55), mobile (#42), text-animation polish (#41), dive v3 polish (#58), GLB texture fidelity (#59). The unused GLBs listed in `credits.ts` `UNUSED` still ship in `public/models/` and can be deleted.
 
 ## 4. The interrupted-work queue (exact landmarks)
 
 Work in this order unless the founder redirects. Line numbers are from the 2026-10-29 freeze.
 
-### Q1 — Style revision (new, blocking) — see `06-STYLE-REVISION.md`
-The founder ordered a whole style/design revision with per-section taste images (in `docs/taste/`) and a plan. **No code until approved.** When approved, execute phases R0→R6 in `06-STYLE-REVISION.md` §6.
+### Q1 — Style revision — see `06-STYLE-REVISION.md`
+Approved and in flight. R0 (tokens, type, ambient) and R1 (copy voice, honest fallbacks, footer credits) are committed. Continue with R2–R5 in `06-STYLE-REVISION.md` §6.
 
 ### Q2 — Dive v3 (task #58) — `studio/src/components/Space.tsx`
 Goal: the black hole must read like the Sketchfab reference the founder sent (glowing ringed accretion disk, visible spin), and gates must punch with a bouncy magnify/stretch.
@@ -55,8 +55,8 @@ Originals: `studio/raw/<name>/scene.gltf + scene.bin + textures + license.txt` (
 ### Q5 — Section rebuilds (tasks #44/#53 labs, #45/#55 collective+footer, #52 staircase, #42 mobile, #41 text animation)
 Each has a taste target image in `docs/taste/` and an intent paragraph in `06-STYLE-REVISION.md` §4. Do them one at a time, verify headless after each (`03-WORKFLOWS.md` §3).
 
-### Q6 — Content & honesty layer (tasks #34 admin/CMS, #35 per-section audio + credits, #46 credit surfacing)
-Labs and Work must become content-driven from a tiny admin editor; every Sketchfab CC-BY string and every audio source must be visible in the UI. Ask the founder for the pending Sketchfab source links before writing credit copy.
+### Q6 — Content & honesty layer (tasks #34 admin/CMS, #35 per-section audio + credits)
+Model credit surfacing is done: the footer renders every notice from `src/lib/credits.ts`. Still open: Labs and Work become content-driven from a tiny admin editor, and any audio source must be visible in the UI. Ask the founder for the pending Sketchfab source links before writing the remaining credit copy.
 
 ## 5. How to work here (short version)
 
