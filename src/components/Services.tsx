@@ -1,21 +1,22 @@
 import SectionHead from './SectionHead'
 import { Magnetic, RevealUp } from './Reveal'
+import { CONTACT_READY } from '../lib/contact'
 
 const INCLUDED = [
-  'discovery & strategy session',
-  'art direction & brand refresh',
-  'custom design — no templates',
-  'hand-built, hand-tuned front end',
-  'motion & micro-interaction pass',
-  'cms or editable content setup',
-  'performance & accessibility audit',
-  'launch + 30 days of care',
+  'a discovery and strategy session',
+  'art direction and a brand refresh',
+  'custom design, no templates',
+  'a hand-built, hand-tuned front end',
+  'a motion and micro-interaction pass',
+  'editable content, set up for you',
+  'a performance and accessibility audit',
+  'launch, then thirty days of care',
 ]
 
 const ALSO = [
-  ['brand & identity', 'naming, marks, systems, guidelines'],
-  ['motion & interaction', 'scroll choreography, 3d, prototypes'],
-  ['content & copy', 'voice, messaging, editorial direction'],
+  ['brand and identity', 'naming, marks, systems, guidelines'],
+  ['motion and interaction', 'scroll choreography, 3d, prototypes'],
+  ['content and copy', 'voice, messaging, editorial direction'],
   ['ongoing partnership', 'retainers, iteration, growth work'],
 ]
 
@@ -30,10 +31,9 @@ export default function Services() {
       <div className="mx-auto max-w-[76rem]">
         <SectionHead
           id="services"
-          index="03"
           kicker="what we offer"
           title="one thing, done completely."
-          intro="We lead with a single fixed-scope engagement because that's what we can guarantee. Everything else grows out of it — never the other way around."
+          intro="We lead with a single fixed-scope engagement because that's what we can guarantee. Everything else grows out of it, never the other way around."
         />
 
         <div className="mt-14 grid grid-cols-1 gap-8 lg:mt-20 lg:grid-cols-12 lg:gap-10">
@@ -63,8 +63,8 @@ export default function Services() {
 
               <p className="relative mt-6 max-w-[46ch] text-[1rem] leading-relaxed text-ink-soft">
                 Fixed scope, fixed quote, fixed date. The number comes from a
-                conversation, not a price tag — and you know it before we
-                start, not after.
+                conversation, not a price tag, and you know it before we start,
+                not after.
               </p>
 
               <ul className="relative mt-8 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -78,20 +78,26 @@ export default function Services() {
 
               <div className="relative mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-7">
                 <div>
-                  <span className="block text-[0.78rem] font-medium tracking-[0.1em] text-ink-faint uppercase">
-                    investment
+                  <span className="block text-[0.82rem] font-medium text-ink-faint">
+                    what it costs
                   </span>
                   <span className="u-display text-[1.35rem] leading-none">
                     scoped and quoted after a consultation.
                   </span>
                 </div>
                 <Magnetic strength={0.22}>
-                  <a
-                    href="#contact"
-                    className="inline-flex rounded-full bg-ink px-7 py-4 text-[0.92rem] font-medium text-bg transition-all duration-300 hover:bg-ink-soft hover:shadow-xl hover:shadow-ink/20 active:scale-95"
-                  >
-                    book a sprint
-                  </a>
+                  {CONTACT_READY ? (
+                    <a
+                      href="#contact"
+                      className="inline-flex rounded-full bg-ink px-7 py-4 text-[0.92rem] font-medium text-bg transition-all duration-300 hover:bg-ink-soft hover:shadow-xl hover:shadow-ink/20 active:scale-95"
+                    >
+                      book a sprint
+                    </a>
+                  ) : (
+                    <span className="inline-flex rounded-full border border-line px-7 py-4 text-[0.92rem] font-medium text-ink-faint">
+                      not booking yet
+                    </span>
+                  )}
                 </Magnetic>
               </div>
             </div>
@@ -99,9 +105,7 @@ export default function Services() {
 
           {/* Secondary capabilities */}
           <RevealUp delay={0.1} className="lg:col-span-5">
-            <span className="text-[0.78rem] font-medium tracking-[0.1em] text-ink-faint uppercase">
-              also weaving
-            </span>
+            <span className="text-[0.82rem] font-medium text-ink-faint">also weaving</span>
             <div className="mt-5 flex flex-col gap-2">
               {ALSO.map(([name, desc]) => (
                 <div
@@ -122,7 +126,7 @@ export default function Services() {
             </div>
 
             <p className="mt-6 max-w-[36ch] text-[0.85rem] leading-relaxed text-ink-faint">
-              engaged alongside a sprint, or for past clients once we've earned
+              engaged alongside a sprint, or on their own once we have earned
               the relationship.
             </p>
           </RevealUp>

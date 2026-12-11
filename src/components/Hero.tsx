@@ -7,8 +7,7 @@ import { Rule } from './FlowLines'
 type Props = { ready: boolean }
 
 const HEADLINE = [
-  { text: 'most sites are', accent: false },
-  { text: 'stamped out.', accent: false },
+  { text: 'most sites are stamped out.', accent: false },
   { text: 'ours are woven.', accent: true },
 ]
 
@@ -33,35 +32,28 @@ export default function Hero({ ready }: Props) {
       const lines = el.querySelectorAll<HTMLElement>('[data-line]')
       const lede = el.querySelector<HTMLElement>('[data-lede]')
       const cta = el.querySelectorAll<HTMLElement>('[data-cta]')
-      const chip = el.querySelectorAll<HTMLElement>('[data-chip]')
       const cue = el.querySelector<HTMLElement>('[data-cue]')
 
       const tl = gsap.timeline({ paused: true })
 
       tl.fromTo(
-        chip,
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: dur.fast, ease: 'power3.out' },
+        lines,
+        { yPercent: 108, opacity: 0, filter: 'blur(12px)' },
+        {
+          yPercent: 0,
+          opacity: 1,
+          filter: 'blur(0px)',
+          duration: dur.slow * 1.15,
+          ease: 'power4.out',
+          stagger: 0.09,
+          clearProps: 'filter',
+        },
       )
-        .fromTo(
-          lines,
-          { yPercent: 108, opacity: 0, filter: 'blur(12px)' },
-          {
-            yPercent: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: dur.slow * 1.15,
-            ease: 'power4.out',
-            stagger: 0.09,
-            clearProps: 'filter',
-          },
-          '-=0.2',
-        )
         .fromTo(
           lede,
           { y: 22, opacity: 0, filter: 'blur(8px)' },
           { y: 0, opacity: 1, filter: 'blur(0px)', duration: dur.base, ease: 'power3.out', clearProps: 'filter' },
-          '-=0.9',
+          '-=0.7',
         )
         .fromTo(
           cta,
@@ -96,14 +88,6 @@ export default function Hero({ ready }: Props) {
       id="top"
       className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pt-24 pb-6 sm:px-8 sm:pt-28"
     >
-      {/* The studio introduces itself: one quiet line, in the voice it uses
-          everywhere else — not a label, a sentence. */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
-        <span data-chip className="text-[0.95rem] font-medium text-ink-soft">
-          habi — one studio for design, development, marketing & graphic design.
-        </span>
-      </div>
-
       <div className="relative z-10 grid flex-1 items-center gap-10 py-6 lg:grid-cols-12 lg:gap-6">
         {/* Copy */}
         <div data-copy className="lg:col-span-7">
@@ -131,9 +115,8 @@ export default function Hero({ ready }: Props) {
             data-lede
             className="mt-7 max-w-[44ch] text-lede leading-[1.35] font-medium text-ink-soft text-pretty"
           >
-            We are a young distributed collective. We design and build
-            immersive digital experiences — considered, alive, and woven by
-            hand. No templates. No stock. No sameness.
+            We are a small studio designing and building websites that feel
+            made rather than assembled. Considered, alive, and woven by hand.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -175,9 +158,6 @@ export default function Hero({ ready }: Props) {
           ))}
         </ul>
         <div className="flex flex-col items-center gap-2">
-          <span className="text-[0.72rem] font-medium tracking-[0.14em] text-ink-faint uppercase">
-            scroll
-          </span>
           <span className="block h-10 w-px overflow-hidden rounded-full bg-line">
             <span className="block h-1/2 w-px animate-[habi-cue_1.8s_ease-in-out_infinite] bg-iris" />
           </span>

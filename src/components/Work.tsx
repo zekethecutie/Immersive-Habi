@@ -54,12 +54,12 @@ const PROJECTS: Project[] = [
     disciplines: ['design', 'development', 'motion', 'webgl'],
     blurb: 'The studio flagship. One continuous WebGL world under a whole page.',
     detail: [
-      'Every scroll position on this page is a camera keyframe in a single scene that never unmounts — the knot, the soft bodies, the ribbon and the water are one world you travel through, not six illustrations that swap. The dive and this staircase are separate canvases, mounted only while their section owns the viewport, so the frame budget is spent where your eyes are.',
-      'The question every client asks a young studio is "what would you do for us?". This is the answer, made of nothing we downloaded: no HDRIs, no purchased models, no stock footage. Type is General Sans standing in for Aeonik, and IBM Plex Mono — the same freely-licensed mono lusion.co sets its metadata in.',
+      'Every scroll position on this page is a camera keyframe in a single scene that never unmounts. The knot, the soft bodies, the ribbon and the water are one world you travel through, not six illustrations that swap. The dive and this staircase are separate canvases, mounted only while their section owns the viewport, so the frame budget is spent where your eyes are.',
+      'The question every client asks a young studio is "what would you do for us?". This is the answer, and most of it is written here: the knot, the shaders, the curtain, the type and the motion. The handful of 3D models we did not make ourselves are named and linked in the credits at the bottom of the page.',
     ],
     stats: [
-      { k: 'canvases', v: 'one world, six actors' },
-      { k: 'downloaded assets', v: '0 kb' },
+      { k: 'built from', v: 'scratch' },
+      { k: 'borrowed models', v: 'credited in the footer' },
       { k: 'shaders', v: 'written here' },
     ],
     tint: 'linear-gradient(150deg, rgba(240,241,250,0.14), rgba(240,241,250,0.04) 55%, rgba(150,150,158,0.09))',
@@ -69,18 +69,17 @@ const PROJECTS: Project[] = [
     index: '02',
     title: 'quillora',
     client: 'self-initiated',
-    kind: 'product · creative network',
+    kind: 'a working product',
     year: '2025',
     disciplines: ['product', 'design', 'development'],
-    blurb: 'A network for creatives — where this collective met and learned to ship product.',
+    blurb: 'A network for creatives, and the place this collective met and learned to ship product.',
     detail: [
       'Profiles, a feed, messaging and showcases: a working product rather than a page. Building it is the reason habi talks about systems instead of screens. A portfolio site is a single view; a network has empty states, permissions, half-filled profiles and people who arrive unsure what they are.',
-      'The part that carries over to client work is the discipline of the boring cases — what the layout does with one word, with nine, with no image, with a name in Arabic script. Most sites fail there and look fine in the demo.',
+      'The part that carries over to client work is the discipline of the boring cases: what the layout does with one word, with nine, with no image, with a name in Arabic script. Most sites fail there and look fine in the demo.',
     ],
     stats: [
-      { k: 'surfaces', v: 'web + mobile web' },
-      { k: 'concern', v: 'state, not decoration' },
-      { k: 'status', v: 'live' },
+      { k: 'surfaces', v: 'web and mobile web' },
+      { k: 'the hard part', v: 'state, not decoration' },
     ],
     tint: 'linear-gradient(150deg, rgba(216,217,226,0.12), rgba(240,241,250,0.03) 60%, rgba(150,150,158,0.08))',
     accent: '#d8d9e2',
@@ -89,18 +88,18 @@ const PROJECTS: Project[] = [
     index: '03',
     title: 'the dive',
     client: 'study, this site',
-    kind: 'webgl · shader',
+    kind: 'a shader study',
     year: '2026',
     disciplines: ['glsl', 'simulation', 'art direction'],
     blurb: 'A black hole solved with maths instead of a render farm.',
     detail: [
-      'Scroll-driven gravitational lensing: light bent by an analytic 1/b² deflection, an accretion disk drawn twice so the lensed far side arcs over the shadow, relativistic beaming that turns the approaching limb up and the receding one down, and a photon ring at 1.5 Schwarzschild radii. Inside the horizon is true black — nothing is being emitted there.',
+      'Scroll-driven gravitational lensing: light bent by an analytic 1/b² deflection, an accretion disk drawn twice so the lensed far side arcs over the shadow, relativistic beaming that turns the approaching limb up and the receding one down, and a photon ring at 1.5 Schwarzschild radii. Inside the horizon is true black, because nothing is being emitted there.',
       'It is a real-time approximation of a simulation, not a precomputed one, and it costs about four kilobytes of GLSL. That is the practical lesson: the expensive-looking thing is usually the cheap-looking maths, and knowing which part of the frame budget you are spending is the actual job.',
     ],
     stats: [
-      { k: 'assets', v: '0 kb, pure shader' },
+      { k: 'the black hole', v: 'pure shader, no assets' },
       { k: 'driven by', v: 'scroll position' },
-      { k: 'reference', v: 'Interstellar / Gargantua' },
+      { k: 'reference', v: 'the black hole in interstellar' },
     ],
     tint: 'linear-gradient(150deg, rgba(194,195,207,0.13), rgba(240,241,250,0.04) 58%, rgba(116,116,124,0.10))',
     accent: '#c2c3cf',
@@ -109,18 +108,18 @@ const PROJECTS: Project[] = [
     index: '04',
     title: 'soft bodies',
     client: 'study, this site',
-    kind: 'webgl · interaction',
+    kind: 'an interaction study',
     year: '2026',
     disciplines: ['physics', 'shaders', 'interaction'],
     blurb: 'Squishy things that move out of your cursor and spring back.',
     detail: [
-      'Four bodies orbit their own home positions and are repelled along the cursor axis with a damped spring, each with a separate squash spring running four times faster so the deformation settles before the position does. That offset is the whole trick — it is what makes a shape feel like it has mass instead of a slider value attached to it.',
-      'The distortion amplitude is driven by cursor proximity and by scroll velocity, so the bodies agitate when you move fast and calm down when you stop. Pointer coordinates come from a window listener rather than the canvas: the WebGL layer is pointer-events-none, so the framework itself never sees the cursor.',
+      'Four bodies orbit their own home positions and are repelled along the cursor axis with a damped spring, each with a separate squash spring running four times faster so the deformation settles before the position does. That offset is the whole trick. It is what makes a shape feel like it has mass instead of a slider value attached to it.',
+      'The distortion amplitude is driven by cursor proximity and by scroll velocity, so the bodies agitate when you move fast and calm down when you stop. Pointer coordinates come from a window listener rather than the canvas, because the WebGL layer never captures input and the framework itself never sees the cursor.',
     ],
     stats: [
-      { k: 'springs', v: 'position + squash' },
+      { k: 'springs', v: 'position and squash' },
       { k: 'material', v: 'clearcoat, iridescence, sheen' },
-      { k: 'input', v: 'cursor + velocity' },
+      { k: 'input', v: 'cursor and velocity' },
     ],
     tint: 'linear-gradient(150deg, rgba(240,241,250,0.10), rgba(169,169,180,0.05) 55%, rgba(150,150,158,0.09))',
     accent: '#a9a9b4',
@@ -129,18 +128,18 @@ const PROJECTS: Project[] = [
     index: '05',
     title: 'the weave',
     client: 'study, this site',
-    kind: 'motion · identity',
+    kind: 'a motion study',
     year: '2026',
     disciplines: ['identity', 'gsap', 'procedural'],
     blurb: 'A studio mark made of threads that behave like thread.',
     detail: [
       'The name means to weave, so the interface is loom-logic: a knot that unwinds into a ribbon, a rail that tracks your progress in warp and weft, lines drawn procedurally from scroll velocity and pinned at both edges so they whip when you move. Nothing on the page is a decoration that ignores what you are doing.',
-      'The page transition is the same idea — a curtain of threads closes over the old view and opens on the new one, timed so the destination is already painted underneath before it parts. Perceived speed is a design decision, not a network fact.',
+      'The page transition is the same idea. A curtain of threads closes over the old view and opens on the new one, timed so the destination is already painted underneath before it parts. Perceived speed is a design decision, not a network fact.',
     ],
     stats: [
-      { k: 'animation', v: 'gsap + lenis, one clock' },
+      { k: 'animation', v: 'gsap and lenis, one clock' },
       { k: 'transition', v: 'thread curtain' },
-      { k: 'handwriting', v: 'rejected, on purpose' },
+      { k: 'mark', v: 'a lanyard knot' },
     ],
     tint: 'linear-gradient(150deg, rgba(216,217,226,0.09), rgba(240,241,250,0.03) 60%, rgba(116,116,124,0.08))',
     accent: '#96969e',
@@ -149,16 +148,16 @@ const PROJECTS: Project[] = [
     index: '06',
     title: 'your project',
     client: 'reserved',
-    kind: 'slot open · q1',
+    kind: 'open',
     year: '2026',
     disciplines: ['your brief here'],
     blurb: 'The next step on this stair is empty, and it is waiting for a real brief.',
     detail: [
-      'Two sprint slots open for q1. Bring a problem worth weaving and it lands here — with the strategy work, the design system, the build and the numbers behind it.',
-      'We are honest about what we have not done yet: no client logos, no case studies with ndas, no revenue to quote. Everything above is work we commissioned ourselves, which is the only proof available when the phone book is empty.',
+      'We have room for two projects at a time. Bring a problem worth weaving and it lands here, with the strategy work, the design system, the build and the numbers behind it.',
+      'We are honest about what we have not done yet: no client logos, no case studies behind ndas, no track record to lean on. Everything above is work we commissioned ourselves, which is the only proof there is when the phone book is empty.',
     ],
     stats: [
-      { k: 'capacity', v: '2 sprints' },
+      { k: 'capacity', v: 'two projects at a time' },
       { k: 'next step', v: 'yours' },
     ],
     tint: 'linear-gradient(150deg, rgba(150,150,158,0.10), rgba(240,241,250,0.03) 60%, rgba(116,116,124,0.07))',
@@ -652,7 +651,6 @@ type Card = { el: HTMLButtonElement | null; veil: HTMLDivElement | null }
 export default function Work() {
   const root = useRef<HTMLElement>(null)
   const box = useRef<HTMLDivElement>(null)
-  const readout = useRef<HTMLSpanElement>(null)
   const cards = useRef<Card[]>(PROJECTS.map(() => ({ el: null, veil: null })))
   const hoverAmt = useRef<number[]>(PROJECTS.map(() => 0))
   const [geo, setGeo] = useState<Geo>(() =>
@@ -721,16 +719,9 @@ export default function Work() {
     stair.mx = THREE.MathUtils.damp(stair.mx, stair.px * 30, 3, dt)
     stair.my = THREE.MathUtils.damp(stair.my, stair.py * 20, 3, dt)
 
-    let best = 0
-    let bestD = 999
     for (let i = 0; i < N; i++) {
       const a = i * ANGLE_STEP - stair.spin
       const c = Math.cos(a)
-      const d = Math.abs(a)
-      if (d < bestD) {
-        bestD = d
-        best = i
-      }
 
       const ref = cards.current[i]
       if (!ref.el) continue
@@ -758,11 +749,6 @@ export default function Work() {
       if (ref.veil) {
         ref.veil.style.opacity = String(((1 - Math.max(0, c)) * 0.85).toFixed(3))
       }
-    }
-
-    if (readout.current) {
-      const t = `step ${PROJECTS[best].index} / 0${N} · ${PROJECTS[best].title}`
-      if (readout.current.textContent !== t) readout.current.textContent = t
     }
   }
 
@@ -874,7 +860,7 @@ export default function Work() {
                   key={p.index}
                   type="button"
                   data-cursor-label={p.reserved ? 'claim' : 'open'}
-                  aria-label={`${p.reserved ? 'reserve' : 'open case study'} — ${p.title}`}
+                  aria-label={`${p.title}, ${p.reserved ? 'reserve this step' : 'open the case study'}`}
                   onPointerEnter={() => (stair.hover = i)}
                   onPointerLeave={() => (stair.hover = -1)}
                   onFocus={() => (stair.hover = i)}
@@ -923,24 +909,16 @@ export default function Work() {
                       style={{ opacity: 0 }}
                     />
 
-                    <span
-                      aria-hidden
-                      className="u-display pointer-events-none absolute -right-2 -bottom-8 text-[7.5rem] leading-none"
-                      style={{ color: `${p.accent}2e` }}
-                    >
-                      {p.index}
-                    </span>
-
                     <div className="relative flex items-center justify-between gap-3 px-5 pt-5">
-                      <span className="u-label" style={{ color: p.accent }}>
+                      <span className="text-[0.78rem] font-medium" style={{ color: p.accent }}>
                         {p.client}
                       </span>
-                      <span className="u-mono text-[0.72rem] text-white/40">{p.year}</span>
+                      <span className="text-[0.74rem] text-white/40">{p.year}</span>
                     </div>
 
                     <div className="relative mt-auto px-5 pb-5">
                       <h3 className="u-display text-[1.85rem] text-white sm:text-[2.1rem]">{p.title}</h3>
-                      <p className="mt-1.5 u-mono text-[0.78rem] text-white/45">{p.kind}</p>
+                      <p className="mt-1.5 text-[0.8rem] text-white/45">{p.kind}</p>
                       <p className="mt-3 line-clamp-2 text-[0.88rem] leading-snug text-white/70">{p.blurb}</p>
                       <span
                         className="mt-4 inline-flex items-center gap-2 text-[0.8rem] font-medium"
@@ -961,9 +939,8 @@ export default function Work() {
         <div className="pointer-events-none relative z-30 flex h-full flex-col justify-between px-5 py-8 sm:px-8 sm:py-12">
           <div className={geo.narrow ? '' : 'max-w-[30rem]'}>
             <div className="flex items-center gap-4 border-t border-white/15 pt-3">
-              <span className="text-[0.78rem] font-semibold tabular-nums text-iris-soft">01</span>
+              <span className="text-[0.8rem] font-medium text-white/45">selected work</span>
               <span className="h-px w-16 bg-white/15" />
-              <span className="u-label text-white/45">selected work</span>
             </div>
             <h2 className="u-display mt-6 text-[clamp(2rem,4.6vw,3.6rem)] text-white">
               proof,
@@ -973,7 +950,7 @@ export default function Work() {
             {!geo.narrow && (
               <p className="mt-5 max-w-[34ch] text-[1.02rem] leading-[1.45] font-medium text-white/60">
                 Six steps, climbed in the order we made them. Everything on this
-                stair was commissioned by us and built by hand — click a step to
+                stair was commissioned by us and built by hand. Click a step to
                 open it.
               </p>
             )}
@@ -986,7 +963,7 @@ export default function Work() {
                   key={p.index}
                   type="button"
                   onClick={() => jump(i)}
-                  aria-label={`Go to step ${p.index}, ${p.title}`}
+                  aria-label={`Go to ${p.title}`}
                   data-cursor-label="climb"
                   className="group flex h-9 items-end justify-center"
                   style={{ width: 26 }}
@@ -997,13 +974,7 @@ export default function Work() {
                   />
                 </button>
               ))}
-              <span ref={readout} className="u-mono ml-3 text-[0.74rem] text-white/40">
-                step 01 / 0{N} · habi
-              </span>
             </div>
-            <span className="u-label hidden text-white/35 sm:inline">
-              scroll to climb · <span className="text-white/55">click a step</span> ↓
-            </span>
           </div>
         </div>
       </div>
@@ -1072,10 +1043,10 @@ function CasePanel({ p, onClose, onNext }: { p: Project; onClose: () => void; on
         >
           <div aria-hidden className="absolute inset-x-0 top-0 h-40 opacity-70" style={{ background: p.tint }} />
           <div className="relative flex gap-3 px-6 pt-6 sm:px-10 sm:pt-9">
-            <span className="u-label" style={{ color: p.accent }}>
-              {p.index} · {p.kind}
+            <span className="text-[0.78rem] font-medium" style={{ color: p.accent }}>
+              {p.kind}
             </span>
-            <span className="u-mono ml-auto text-[0.74rem] text-white/40">{p.year}</span>
+            <span className="ml-auto text-[0.74rem] text-white/40">{p.year}</span>
             <button
               ref={close}
               type="button"
@@ -1102,8 +1073,8 @@ function CasePanel({ p, onClose, onNext }: { p: Project; onClose: () => void; on
               <dl className="flex flex-row flex-wrap gap-x-8 gap-y-4 sm:w-[13rem] sm:flex-col sm:gap-3">
                 {p.stats.map((s) => (
                   <div key={s.k}>
-                    <dt className="u-label text-white/35">{s.k}</dt>
-                    <dd className="mt-1 u-mono text-[0.86rem] text-white/75">{s.v}</dd>
+                    <dt className="text-[0.78rem] font-medium text-white/40">{s.k}</dt>
+                    <dd className="mt-1 text-[0.9rem] text-white/75">{s.v}</dd>
                   </div>
                 ))}
               </dl>

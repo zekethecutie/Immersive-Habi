@@ -4,6 +4,7 @@ import Logo from './Logo'
 import { Magnetic } from './Reveal'
 import { curtainTo } from '../lib/curtain'
 import { scrollStore } from '../lib/scrollStore'
+import { CONTACT_EMAIL, CONTACT_READY } from '../lib/contact'
 
 const LINKS = [
   { id: 'work', label: 'work' },
@@ -99,7 +100,7 @@ export default function Nav() {
         >
           <button
             onClick={() => curtainTo(0)}
-            aria-label="habi — back to top"
+            aria-label="habi, back to top"
             data-cursor-label="top"
           >
             <Logo />
@@ -164,16 +165,15 @@ export default function Nav() {
         </nav>
       </header>
 
-      {/* Mobile sheet — numbered, staggered, with the wordmark and a real address. */}
+      {/* Mobile sheet — staggered, with the wordmark and the address if we have one. */}
       <div
         data-theme={ink ? 'ink' : undefined}
         className={`fixed inset-0 z-[65] flex flex-col bg-bg/95 backdrop-blur-2xl transition-opacity duration-500 md:hidden ${
           open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        <div className="flex items-center justify-between px-7 pt-7">
+        <div className="px-7 pt-7">
           <Logo />
-          <span className="u-label text-iris">where to?</span>
         </div>
 
         <div className="flex flex-1 flex-col justify-center gap-0 px-7">
@@ -181,7 +181,7 @@ export default function Nav() {
             <button
               key={l.id}
               onClick={() => go(l.id)}
-              className="group flex items-baseline gap-4 border-b border-line py-4 text-left"
+              className="group flex items-baseline border-b border-line py-4 text-left"
               style={{
                 transform: open ? 'none' : 'translateY(20px)',
                 opacity: open ? 1 : 0,
@@ -190,7 +190,6 @@ export default function Nav() {
                 }ms`,
               }}
             >
-              <span className="u-label text-ink-faint tabular-nums">0{i + 1}</span>
               <span className="u-display text-[11vw] leading-none transition-colors group-hover:text-iris">
                 {l.label}
               </span>
@@ -198,11 +197,13 @@ export default function Nav() {
           ))}
         </div>
 
-        <div className="px-7 pb-9">
-          <a href="mailto:hello@habi.studio" className="u-mono text-[1.05rem] text-ink-soft">
-            hello@habi.studio
-          </a>
-        </div>
+        {CONTACT_READY && (
+          <div className="px-7 pb-9">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-[1.05rem] text-ink-soft">
+              {CONTACT_EMAIL}
+            </a>
+          </div>
+        )}
       </div>
     </>
   )

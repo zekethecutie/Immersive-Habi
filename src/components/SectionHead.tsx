@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { RevealLines, RevealUp } from './Reveal'
 
 type Props = {
-  index: string
   kicker: string
   title: string
   intro?: string
@@ -11,19 +10,15 @@ type Props = {
 }
 
 /**
- * Shared section anatomy, v2 — quiet and premium.
- * A small index + kicker on one hairline, then a lowercase display title and
- * an optional lede. No label grids, no uppercase shouting.
+ * Shared section anatomy — a hairline, a quiet lowercase kicker, then the
+ * display title and an optional lede. Nothing numbered, nothing shouted.
  */
-export default function SectionHead({ index, kicker, title, intro, children, id }: Props) {
+export default function SectionHead({ kicker, title, intro, children, id }: Props) {
   return (
     <header id={id} className="scroll-mt-28">
       <div className="flex items-center gap-4 border-t border-line pt-4">
-        <span className="text-[0.78rem] font-semibold text-iris tabular-nums">{index}</span>
+        <span className="text-[0.8rem] font-medium text-ink-faint">{kicker}</span>
         <span className="h-px flex-1 bg-line" />
-        <span className="text-[0.78rem] font-medium tracking-[0.1em] text-ink-faint uppercase">
-          {kicker}
-        </span>
       </div>
 
       <div data-warp>

@@ -537,22 +537,20 @@ export default function Loader({ onDone }: Props) {
 
       {phase === 'choose' && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-8 px-6">
-          <span className="u-mono text-[0.8rem] tracking-[0.22em] text-white/45">
-            how should it run?
-          </span>
+          <span className="text-[0.9rem] text-white/45">how should it run?</span>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {CHOICES.map((t) => (
               <button
                 key={t}
                 onClick={() => pick(t)}
-                className="u-mono rounded-full border border-white/25 px-6 py-3 text-[0.88rem] text-white/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-black"
+                className="rounded-full border border-white/25 px-6 py-3 text-[0.9rem] font-medium text-white/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-black"
               >
                 {t}
               </button>
             ))}
           </div>
-          <span className="u-mono max-w-[36ch] text-center text-[0.72rem] leading-relaxed text-white/30">
-            cinematic keeps every effect · lite trades them for speed
+          <span className="max-w-[36ch] text-center text-[0.8rem] leading-relaxed text-white/40">
+            cinematic keeps every effect. lite trades them for speed.
           </span>
         </div>
       )}
@@ -581,20 +579,17 @@ export default function Loader({ onDone }: Props) {
         </span>
       </div>
 
-      <div className="pointer-events-none absolute right-6 bottom-7 flex max-w-[48vw] flex-col items-end gap-2 sm:right-9 sm:bottom-10">
+      <div className="pointer-events-none absolute right-6 bottom-7 flex max-w-[48vw] flex-col items-end sm:right-9 sm:bottom-10">
         <span
           key={stage}
-          className="u-mono animate-[habi-fade_520ms_ease_both] text-right text-[0.76rem] tracking-[0.16em] text-white/45"
+          className="u-mono animate-[habi-fade_520ms_ease_both] text-right text-[0.78rem] text-white/45"
         >
           {stage}
-        </span>
-        <span className="u-mono text-[0.66rem] tracking-[0.16em] text-white/20">
-          preparing the studio
         </span>
       </div>
 
       <span className="sr-only" role="status" aria-live="polite">
-        loading habi — {n}%
+        loading habi, {n}%
       </span>
 
       <style>{`

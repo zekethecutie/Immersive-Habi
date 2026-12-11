@@ -304,12 +304,6 @@ function Rail() {
   )
 }
 
-const LABELS = [
-  { name: 'runner 01', price: '$96' },
-  { name: 'groove tote', price: '$74' },
-  { name: 'groove mini', price: '$58' },
-]
-
 export default function Wardrobe() {
   const root = useRef<HTMLElement>(null)
   const copy = useRef<HTMLDivElement>(null)
@@ -399,8 +393,7 @@ export default function Wardrobe() {
           className="pointer-events-none relative z-10 flex h-full flex-col justify-between px-5 pt-24 pb-7 sm:px-8 sm:pt-28 sm:pb-10"
         >
           <div>
-            <span className="u-label text-white/45">05 · commerce, staged</span>
-            <div className="mt-5 max-w-[34rem] sm:mt-7">
+            <div className="max-w-[34rem]">
               <RevealLines
                 className="u-display text-[clamp(2rem,5vw,4rem)] leading-[0.96] text-white"
                 stagger={0.1}
@@ -411,21 +404,14 @@ export default function Wardrobe() {
                 className="mt-3 u-display text-[clamp(1rem,2vw,1.45rem)] leading-[1.1] text-white/50"
                 stagger={0.14}
               >
-                real-time commerce scenes — lit, staged and shippable for any store.
+                a real-time commerce scene, lit and staged the way a store would want it.
               </RevealLines>
             </div>
           </div>
 
-          <div className="flex w-full items-end justify-between gap-2 sm:gap-6">
-            {LABELS.map((l) => (
-              <div key={l.name} className="min-w-0 flex-1 text-center">
-                <p className="u-label truncate text-[0.66rem] text-white/55 sm:text-[0.72rem]">
-                  {l.name}
-                </p>
-                <p className="u-mono text-[0.62rem] text-white/30 sm:text-[0.68rem]">{l.price}</p>
-              </div>
-            ))}
-          </div>
+          <p className="text-[0.8rem] font-medium text-white/40">
+            staged with credited models, not real products.
+          </p>
         </div>
       </div>
     </section>

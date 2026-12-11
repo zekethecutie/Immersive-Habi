@@ -18,7 +18,7 @@ export default function Collective() {
   return (
     <section className="relative px-5 py-24 sm:px-8 sm:py-36">
       <div className="mx-auto max-w-[76rem]">
-        <SectionHead id="collective" index="05" kicker="the collective" title="a loom, not a ladder." />
+        <SectionHead id="collective" kicker="the collective" title="a loom, not a ladder." />
 
         {/* The POV */}
         <RevealLines
@@ -33,7 +33,7 @@ export default function Collective() {
             <p className="max-w-[48ch] text-lede leading-[1.4] font-medium text-ink-soft">
               You can't, because they're the same site wearing ten logos. Same
               hero, same three-word values, same stock handshake. We think
-              that's a failure of nerve, not of budget — and we'd rather be
+              that's a failure of nerve, not of budget, and we'd rather be
               strange and remembered than polished and forgotten.
             </p>
             <p className="mt-6 max-w-[48ch] text-[1rem] leading-relaxed text-ink-soft">
@@ -58,11 +58,12 @@ export default function Collective() {
                 yes, we're young.
               </span>
               <p className="relative mt-5 text-[1rem] leading-relaxed text-ink-soft">
-                The collective skews early-twenties and younger. Some clients
-                hear that and walk. The ones who stay notice that we grew up
-                inside the internet we're being hired to build — that we ship
-                fast, learn in public, and haven't yet learned to make safe,
-                interchangeable work. We consider that last part a feature.
+                The collective skews early-twenties and younger. Some people
+                hear that and walk away, and we would rather they know it up
+                front. We grew up inside the internet we are asking to build
+                for, we ship fast, we learn in public, and we have not yet
+                learned to make safe, interchangeable work. We consider that
+                last part a feature.
               </p>
               <p className="relative mt-4 text-[1rem] leading-relaxed text-ink-soft">
                 And because we started as a community of creatives rather than a

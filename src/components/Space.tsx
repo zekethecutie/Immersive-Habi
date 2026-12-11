@@ -1186,9 +1186,8 @@ export default function Space() {
           ref={copy}
           className="pointer-events-none relative z-10 flex h-full flex-col justify-end px-5 pb-[16svh] sm:px-8"
         >
-          <span className="u-label text-white/45">04 · the dive</span>
           <RevealLines
-            className="mt-4 u-display text-[clamp(2.4rem,6vw,5.2rem)] leading-[0.95] text-white"
+            className="u-display text-[clamp(2.4rem,6vw,5.2rem)] leading-[0.95] text-white"
             stagger={0.1}
           >
             follow the rabbit.
@@ -1206,7 +1205,7 @@ export default function Space() {
 
         {reduced && (
           <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#050507]/80">
-            <p className="u-display text-white/70">motion reduced — the dive is paused.</p>
+            <p className="u-display text-white/70">motion is reduced, so the dive is paused.</p>
           </div>
         )}
       </div>
